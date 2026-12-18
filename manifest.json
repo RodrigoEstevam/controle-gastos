@@ -1,0 +1,24 @@
+
+{
+    "name": "Meu Controle de Gastos",
+    "short_name": "Meus Gastos",
+    "description": "Aplicação para organizar despesas pessoais.",
+    "start_url": "./index.html",
+    "scope": "./",
+    "display": "standalone",
+    "orientation": "portrait",
+    "background_color": "#f2f5f3",
+    "theme_color": "#176b45",
+    "icons": [
+        {
+            "src": "imagens/icone-192.png",
+            "sizes": "192x192",
+            "type": "image/png"
+        },
+        {
+            "src": "imagens/icone-512.png",
+            "sizes": "512x512",
+            "type": "image/png"
+        }
+    ]
+}

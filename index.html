@@ -1,0 +1,198 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Meu Controle de Gastos</title>
+
+    <link rel="stylesheet" href="estilo.css">
+    <link rel="manifest" href="manifest.json">
+
+    <meta name="theme-color" content="#176b45">
+</head>
+<body>
+
+    <header class="cabecalho">
+        <div class="container">
+            <h1>Meu Controle de Gastos</h1>
+            <p>Organize suas despesas e acompanhe seu dinheiro.</p>
+        </div>
+    </header>
+
+    <main class="container">
+
+        <section class="painel-resumo">
+            <article class="cartao-resumo">
+                <span>Total gasto no período</span>
+                <strong id="totalGastos">R$ 0,00</strong>
+            </article>
+
+            <article class="cartao-resumo">
+                <span>Quantidade de despesas</span>
+                <strong id="quantidadeGastos">0</strong>
+            </article>
+
+            <article class="cartao-resumo">
+                <span>Maior despesa</span>
+                <strong id="maiorGasto">R$ 0,00</strong>
+            </article>
+        </section>
+
+        <section class="cartao">
+            <h2 id="tituloFormulario">Cadastrar despesa</h2>
+
+            <form id="formularioGasto">
+
+                <input type="hidden" id="idGasto">
+
+                <div class="campos-formulario">
+
+                    <div class="campo">
+                        <label for="descricao">Descrição</label>
+                        <input
+                            type="text"
+                            id="descricao"
+                            placeholder="Ex.: Compra no supermercado"
+                            maxlength="80"
+                            required
+                        >
+                    </div>
+
+                    <div class="campo">
+                        <label for="valor">Valor (R$)</label>
+                        <input
+                            type="number"
+                            id="valor"
+                            placeholder="Ex.: 150.00"
+                            min="0.01"
+                            step="0.01"
+                            required
+                        >
+                    </div>
+
+                    <div class="campo">
+                        <label for="categoria">Categoria</label>
+                        <select id="categoria" required>
+                            <option value="">Selecione</option>
+                            <option value="Alimentação">Alimentação</option>
+                            <option value="Transporte">Transporte</option>
+                            <option value="Moradia">Moradia</option>
+                            <option value="Saúde">Saúde</option>
+                            <option value="Educação">Educação</option>
+                            <option value="Lazer">Lazer</option>
+                            <option value="Outros">Outros</option>
+                        </select>
+                    </div>
+
+                    <div class="campo">
+                        <label for="data">Data da despesa</label>
+                        <input type="date" id="data" required>
+                    </div>
+
+                </div>
+
+                <div class="botoes-formulario">
+                    <button type="submit" id="botaoSalvar">
+                        Adicionar despesa
+                    </button>
+
+                    <button
+                        type="button"
+                        id="botaoCancelar"
+                        class="botao-secundario"
+                        hidden
+                    >
+                        Cancelar edição
+                    </button>
+                </div>
+
+            </form>
+        </section>
+
+        <section class="cartao">
+            <h2>Consultar despesas</h2>
+
+            <div class="filtros">
+
+                <div class="campo">
+                    <label for="filtroMes">Mês</label>
+                    <select id="filtroMes">
+                        <option value="todos">Todos os meses</option>
+                        <option value="1">Janeiro</option>
+                        <option value="2">Fevereiro</option>
+                        <option value="3">Março</option>
+                        <option value="4">Abril</option>
+                        <option value="5">Maio</option>
+                        <option value="6">Junho</option>
+                        <option value="7">Julho</option>
+                        <option value="8">Agosto</option>
+                        <option value="9">Setembro</option>
+                        <option value="10">Outubro</option>
+                        <option value="11">Novembro</option>
+                        <option value="12">Dezembro</option>
+                    </select>
+                </div>
+
+                <div class="campo">
+                    <label for="filtroAno">Ano</label>
+                    <select id="filtroAno">
+                        <option value="todos">Todos os anos</option>
+                    </select>
+                </div>
+
+                <div class="campo">
+                    <label for="filtroCategoria">Categoria</label>
+                    <select id="filtroCategoria">
+                        <option value="todas">Todas as categorias</option>
+                        <option value="Alimentação">Alimentação</option>
+                        <option value="Transporte">Transporte</option>
+                        <option value="Moradia">Moradia</option>
+                        <option value="Saúde">Saúde</option>
+                        <option value="Educação">Educação</option>
+                        <option value="Lazer">Lazer</option>
+                        <option value="Outros">Outros</option>
+                    </select>
+                </div>
+
+            </div>
+
+            <div class="area-tabela">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Descrição</th>
+                            <th>Categoria</th>
+                            <th>Data</th>
+                            <th>Valor</th>
+                            <th>Ações</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="listaGastos">
+                    </tbody>
+                </table>
+            </div>
+
+            <p id="mensagemVazia" class="mensagem-vazia">
+                Nenhuma despesa encontrada.
+            </p>
+        </section>
+
+        <section class="cartao">
+            <h2>Gastos por categoria</h2>
+            <div id="resumoCategorias" class="resumo-categorias">
+                <p>Nenhuma despesa para apresentar.</p>
+            </div>
+        </section>
+
+        <footer class="rodape">
+            <p>Meu Controle de Gastos — Aplicação educativa</p>
+        </footer>
+
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

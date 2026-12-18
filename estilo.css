@@ -1,0 +1,301 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: #f2f5f3;
+    color: #26352d;
+    line-height: 1.5;
+}
+
+.container {
+    width: 90%;
+    max-width: 1150px;
+    margin: auto;
+}
+
+/* CABEÇALHO */
+
+.cabecalho {
+    background: #176b45;
+    color: white;
+    padding: 35px 0;
+    margin-bottom: 30px;
+}
+
+.cabecalho h1 {
+    font-size: 30px;
+    margin-bottom: 5px;
+}
+
+.cabecalho p {
+    color: #e0f1e7;
+}
+
+/* PAINEL DE RESUMO */
+
+.painel-resumo {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-bottom: 25px;
+}
+
+.cartao-resumo,
+.cartao {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.06);
+}
+
+.cartao-resumo {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.cartao-resumo span {
+    color: #64736a;
+    font-size: 14px;
+}
+
+.cartao-resumo strong {
+    color: #176b45;
+    font-size: 25px;
+}
+
+/* SEÇÕES */
+
+.cartao {
+    margin-bottom: 25px;
+}
+
+.cartao h2 {
+    font-size: 21px;
+    margin-bottom: 20px;
+    color: #176b45;
+}
+
+/* FORMULÁRIOS */
+
+.campos-formulario {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 15px;
+}
+
+.campo {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.campo label {
+    font-weight: bold;
+    font-size: 14px;
+}
+
+input,
+select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #cbd5ce;
+    border-radius: 7px;
+    font-size: 14px;
+    background: white;
+}
+
+input:focus,
+select:focus {
+    outline: 2px solid #81c49f;
+    border-color: #176b45;
+}
+
+.botoes-formulario {
+    display: flex;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+button {
+    border: none;
+    background: #176b45;
+    color: white;
+    padding: 11px 17px;
+    border-radius: 7px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+button:hover {
+    background: #105436;
+}
+
+.botao-secundario {
+    background: #64736a;
+}
+
+.botao-secundario:hover {
+    background: #47564d;
+}
+
+/* FILTROS */
+
+.filtros {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+/* TABELA */
+
+.area-tabela {
+    width: 100%;
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 650px;
+}
+
+th,
+td {
+    padding: 13px;
+    text-align: left;
+    border-bottom: 1px solid #e5eae6;
+    font-size: 14px;
+}
+
+th {
+    background: #edf5ef;
+    color: #176b45;
+}
+
+td:last-child {
+    white-space: nowrap;
+}
+
+.botao-editar {
+    background: #2777b8;
+    padding: 7px 10px;
+    margin-right: 5px;
+}
+
+.botao-editar:hover {
+    background: #1c5c91;
+}
+
+.botao-excluir {
+    background: #c43e3e;
+    padding: 7px 10px;
+}
+
+.botao-excluir:hover {
+    background: #962b2b;
+}
+
+.mensagem-vazia {
+    text-align: center;
+    color: #7b8980;
+    padding: 20px;
+}
+
+/* RESUMO POR CATEGORIA */
+
+.resumo-categorias {
+    display: flex;
+    flex-direction: column;
+    gap: 17px;
+}
+
+.item-categoria {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.informacao-categoria {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    font-size: 14px;
+}
+
+.barra-fundo {
+    height: 12px;
+    background: #e8eee9;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.barra-preenchida {
+    height: 100%;
+    background: #23945c;
+    border-radius: 20px;
+}
+
+/* RODAPÉ */
+
+.rodape {
+    text-align: center;
+    padding: 20px;
+    color: #77847b;
+    font-size: 13px;
+}
+
+/* RESPONSIVIDADE */
+
+@media (max-width: 800px) {
+    .campos-formulario {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .painel-resumo {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+@media (max-width: 550px) {
+    .container {
+        width: 94%;
+    }
+
+    .cabecalho {
+        padding: 25px 0;
+    }
+
+    .cabecalho h1 {
+        font-size: 24px;
+    }
+
+    .painel-resumo {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .cartao,
+    .cartao-resumo {
+        padding: 18px;
+    }
+
+    .campos-formulario,
+    .filtros {
+        grid-template-columns: 1fr;
+    }
+
+    .botoes-formulario {
+        flex-direction: column;
+    }
+
+    .botoes-formulario button {
+        width: 100%;
+    }
+}
